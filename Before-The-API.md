@@ -1,23 +1,21 @@
 # Before you start the API server
 
-The CLI is a tool you run. The API server is a service you expose, and the defaults it ships with are development defaults.
+The CLI is a tool you run. The API server is a service you expose.
 
-## The two lines to change
+## What the shipped defaults already do
 
-From the shipped `config.yaml`:
+`config.yaml.example` (the committed template — `cp` it to `config.yaml` and edit it) ships with:
 
 ```yaml
-api_key: "my-secure-api-key"
+api_key: ""
 api:
-  host: "0.0.0.0"
+  host: "127.0.0.1"
   port: 8080
 ```
 
-**The API key is a placeholder that is published in this repository.** Anyone who knows the project knows the value.
+`api.py` refuses to start while `api_key` is empty or still equal to the placeholder value it recognizes, and it binds to loopback by default. That closes the two failure modes this page used to warn about — you can no longer accidentally run an unauthenticated-in-practice API reachable from every interface just by leaving the shipped config untouched.
 
-**`0.0.0.0` means every interface**, so on a machine with a public address the server is reachable from the internet the moment it starts.
-
-Each on its own is a reasonable development default. Together they mean that `python3 api.py` on an unfirewalled host publishes an authenticated-in-name-only control plane for your hypervisors.
+It does **not** make the API safe to expose once you do configure a real key and a reachable bind address. That's still equivalent to root on your Proxmox estate, and everything below still applies.
 
 ## What that control plane can do
 
@@ -30,14 +28,14 @@ Access to it is equivalent to root on your Proxmox estate, because that is what 
 ```yaml
 api_key: "<32+ random characters, generated>"
 api:
-  host: "127.0.0.1"          # or a private address
+  host: "127.0.0.1"          # already the default; change deliberately
   port: 8080
-  debug: false               # never true outside development
+  debug: false               # already the default; never true outside development
   allowed_origins:           # the real UI origin only
     - "http://localhost:8080"
 ```
 
-Then, in order of value:
+The only thing you actually *have* to do is generate a real `api_key` — the server won't start without one. Everything else here is what to check before you change a default, in order of value:
 
 1. **Bind to localhost or a private interface.** If it must be reachable, put it behind a reverse proxy that terminates TLS and authenticates before the request arrives
 2. **Generate a real key**, at least 32 random characters, and rotate it. `X-API-Key` is a bearer secret: whoever holds it is an operator
@@ -67,7 +65,7 @@ regions:
         ssh_password: password
 ```
 
-The example uses `ssh_password`. **The README's own recommendation is to use SSH key authentication instead**, and to keep passwords out of the file entirely, in environment variables or a vault.
+`ssh_password` is the only option: LWS authenticates over SSH via `sshpass`, and there is currently no SSH key-based auth and no environment-variable or vault indirection — the value above is read as a literal string. That's a real limitation, not a choice to configure around.
 
 Whatever you choose, `config.yaml` ends up holding root access to your hypervisors:
 

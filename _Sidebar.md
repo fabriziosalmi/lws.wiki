@@ -8,10 +8,10 @@
 
 **Reference**
 - [Documentation](https://fabriziosalmi.github.io/lws/)
-- [Getting started](https://fabriziosalmi.github.io/lws/getting-started)
-- [CLI reference](https://fabriziosalmi.github.io/lws/cli-reference)
-- [API reference](https://fabriziosalmi.github.io/lws/api-reference)
-- [Configuration](https://fabriziosalmi.github.io/lws/configuration)
+- [Getting started](https://fabriziosalmi.github.io/lws/pages/getting-started.html)
+- [CLI reference](https://fabriziosalmi.github.io/lws/pages/cli-reference.html)
+- [API reference](https://fabriziosalmi.github.io/lws/pages/api-reference.html)
+- [Configuration](https://fabriziosalmi.github.io/lws/pages/configuration.html)
 
 **Project**
 - [README](https://github.com/fabriziosalmi/lws#readme)

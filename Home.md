@@ -2,7 +2,7 @@
 
 One CLI over three planes: Proxmox hosts, LXC containers and Docker, with an AWS-shaped vocabulary of regions, availability zones and instance sizes. Plus a REST API, a web UI and Swagger.
 
-The [documentation site](https://fabriziosalmi.github.io/lws/) is the reference: [getting started](https://fabriziosalmi.github.io/lws/getting-started), the [CLI reference](https://fabriziosalmi.github.io/lws/cli-reference), the [API reference](https://fabriziosalmi.github.io/lws/api-reference), [configuration](https://fabriziosalmi.github.io/lws/configuration) and [architecture](https://fabriziosalmi.github.io/lws/architecture). This wiki covers the model behind the commands and the decisions the reference leaves to you.
+The [documentation site](https://fabriziosalmi.github.io/lws/) is the reference: [getting started](https://fabriziosalmi.github.io/lws/pages/getting-started.html), the [CLI reference](https://fabriziosalmi.github.io/lws/pages/cli-reference.html), the [API reference](https://fabriziosalmi.github.io/lws/pages/api-reference.html), [configuration](https://fabriziosalmi.github.io/lws/pages/configuration.html) and [architecture](https://fabriziosalmi.github.io/lws/pages/architecture.html). This wiki covers the model behind the commands and the decisions the reference leaves to you.
 
 ## Pages
 
@@ -13,17 +13,9 @@ The [documentation site](https://fabriziosalmi.github.io/lws/) is the reference:
 
 ## Read this before running the API
 
-The shipped `config.yaml` contains:
+`api.py` now refuses to start unless `api_key` in `config.yaml` is set to a real, non-placeholder value, and `api.host` defaults to `127.0.0.1` (loopback only) rather than every interface. Those were the two dangerous defaults this page used to warn about; both are fixed at the code level now.
 
-```yaml
-api_key: "my-secure-api-key"   # a placeholder, published in this repository
-api:
-  host: "0.0.0.0"              # every interface
-```
-
-Starting the API server without changing both means an endpoint that drives `pct`, `docker` and SSH on your hypervisors, reachable from every interface, protected by a key anyone can read on GitHub.
-
-Neither default is wrong on its own. Together they are the thing to fix before anything else. See [Before you start the API server](Before-The-API).
+That doesn't make the API safe to expose by default — it still drives `pct`, `docker` and SSH on your hypervisors with whatever key and bind address you *do* configure. See [Before you start the API server](Before-The-API) for what to check before binding it anywhere but loopback.
 
 ## What it is for
 

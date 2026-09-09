@@ -16,7 +16,7 @@ LWS puts create, destroy, migrate and scale behind short commands. That is the p
 ## Before anything destructive
 
 ```sh
-lws lxc snapshot-create <id> <name>     # cheap, instant, local
+lws lxc snapshot-add <id> <name>        # cheap, instant, local
 lws lxc backup-create <id>              # slower, survives the host
 ```
 
@@ -39,7 +39,7 @@ Migration touches two hosts and the network between them. Check both ends first:
 
 ```sh
 lws lxc health-check      # the container is in a state worth moving
-lws proxmox <host-cmds>   # both hosts have room
+lws px <host-cmds>        # both hosts have room
 lws lxc backup-create     # because migration is the operation with two failure domains
 ```
 

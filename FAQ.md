@@ -2,7 +2,7 @@
 
 ### Is it safe to run `python3 api.py` as documented?
 
-Not with the shipped config. `api_key` is a placeholder published in this repository and `api.host` is `0.0.0.0`, so the server would be reachable on every interface behind a known key. Change both first. See [Before you start the API server](Before-The-API).
+Safer than it used to be: `api.py` now refuses to start unless `api_key` is set to a real, non-placeholder value, and `api.host` defaults to `127.0.0.1` (loopback). That said, "it starts" isn't the same as "it's safe to expose" — see [Before you start the API server](Before-The-API) before binding it anywhere but loopback.
 
 ### Where should the API bind?
 
@@ -14,7 +14,7 @@ Everything LWS can do: create, destroy, scale, snapshot, migrate containers, run
 
 ### Should I use `ssh_password` in config.yaml?
 
-The README says no: use SSH key authentication, and keep secrets in environment variables or a vault. The example uses passwords because it is an example. Either way, `chmod 600 config.yaml` and never commit it.
+It's the only option today — LWS authenticates over SSH via `sshpass`, and there's no SSH key-based auth or environment-variable/vault indirection built in. Whatever password you put there is read as a literal string, so `chmod 600 config.yaml` and never commit it (it's `.gitignore`d; `config.yaml.example` is the committed template).
 
 ### What are regions and availability zones actually?
 
@@ -30,7 +30,7 @@ Yes, and you should. `micro` through `x-large` in `config.yaml` are defaults, an
 
 ### What should I run before something destructive?
 
-`lws lxc snapshot-create` always, and `lws lxc backup-create` before anything that involves a second host, such as a migration. A snapshot protects against the operation, a backup protects against the host.
+`lws lxc snapshot-add` always, and `lws lxc backup-create` before anything that involves a second host, such as a migration. A snapshot protects against the operation, a backup protects against the host.
 
 ### Does it work with Docker directly?
 
